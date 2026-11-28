@@ -15,7 +15,8 @@ case corpus holds small cases and a fixed set of them:
    replays the run from its own output with the published runner, so the
    corpus and the check agree about the contract.
 3. The translation lines depend on the segment table and nothing else. The
-   same translation requests under three policies give the same three lines.
+   same translation requests under three policies give the same five lines,
+   including the two fault lines.
 4. Filling the arena with the smallest allocations and releasing them all
    returns the free list to one block of the whole arena. A byte is never lost
    and never invented.

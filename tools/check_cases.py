@@ -96,14 +96,23 @@ class CaseError(Exception):
 def parse_expect(path):
     """Reads an .expect file into a dict of directives."""
     spec = {"exit": 0, "stderr": [], "stdout": [], "path": None, "argv": None}
-    for line in path.read_text(encoding="utf-8").splitlines():
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError as error:
+        raise CaseError(f"'{path.name}' could not be read: {error}") from error
+    for number, line in enumerate(lines, 1):
         text = line.strip()
         if not text or text.startswith("#"):
             continue
         word, _, rest = text.partition(" ")
         rest = rest.strip()
         if word == "exit":
-            spec["exit"] = int(rest)
+            try:
+                spec["exit"] = int(rest)
+            except ValueError:
+                raise CaseError(
+                    f"'{path.name}' line {number} holds an invalid exit code "
+                    f"'{rest}'.") from None
         elif word == "stderr":
             spec["stderr"].append(rest)
         elif word == "stdout":
@@ -113,7 +122,9 @@ def parse_expect(path):
         elif word == "argv":
             spec["argv"] = rest.split()
         else:
-            raise CaseError(f"'{path.name}' holds an unknown directive '{word}'.")
+            raise CaseError(
+                f"'{path.name}' line {number} holds an unknown directive "
+                f"'{word}'.")
     return spec
 
 
