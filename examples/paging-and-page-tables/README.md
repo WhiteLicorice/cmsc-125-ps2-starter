@@ -1,14 +1,12 @@
 <!--no-pdf-->
 # Paging and Page Tables
 
-`pagesim.c` is a deterministic paging translator. `demo_cases.c` holds the case
-list. A translation case prints one page table and one table of translated
-addresses. The size case prints the size of a linear page table in three
-configurations. The recorded output of every case is in `expected/`.
+`pagesim.c` is a deterministic paging translator. `demo_cases.c` holds the cases
+this program runs. A translation case prints one page table and one table of
+translated addresses. The size case prints the size of a linear page table in
+three configurations. The recorded output of every case is in `expected/`.
 Every case runs on the same model, so the same input always produces the same
 output on every host.
-
-This folder holds the worked-example cases only.
 
 ## The Model
 
@@ -202,19 +200,8 @@ sv32 two level
 
 ## Where to Build and Run
 
-Build these inside Ubuntu. Run them there, on any of the three hosts:
-
-| Host | The Ubuntu you use |
-|:--|:--|
-| Windows | WSL2 Ubuntu |
-| macOS | An Ubuntu 24.04 Server virtual machine under UTM |
-| Linux | Your own kernel |
-
-The bootcamp manual "Getting Your Machine Ready" has the setup for the
-macOS virtual machine.
-
-`pagesim.c` uses the C standard library only. Build and run it inside that
-Ubuntu.
+The program uses only the C standard library. It runs on Linux, on macOS, and
+in WSL2 Ubuntu.
 
 ## Machine Used for These Runs
 

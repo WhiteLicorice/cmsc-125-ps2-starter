@@ -6,11 +6,8 @@ implements the model below. It prints the replacement traces
 and the fault path for the three cases below. The program is deterministic, so
 the same command prints the same output on every machine.
 
-The program runs on Linux. On Windows, run it inside Ubuntu under Windows
-Subsystem for Linux (WSL2). On macOS, run it inside an Ubuntu 24.04 Server
-virtual machine under UTM. The bootcamp manual "Getting Your Machine Ready" has
-the setup for that virtual machine. On Linux, run it in your own terminal. Run
-every command inside the Ubuntu guest, on Windows or on a Mac.
+The program uses only the C standard library. It runs on Linux, on macOS, and
+in WSL2 Ubuntu.
 
 ## Requirements
 
@@ -306,19 +303,6 @@ tlb after the load: vpn 7 -> frame 2, vpn 3 -> frame 0
 physical address 0x00000044
 counts: tlb misses 1, page-table lookups 1, page faults 1, evictions 1, victim present bits cleared 1, write-backs 1
 ```
-
-## Where to Build and Run
-
-Build and run these inside Ubuntu, on any of the three hosts:
-
-| Host | The Ubuntu you use |
-|:--|:--|
-| Windows | WSL2 Ubuntu |
-| macOS | An Ubuntu 24.04 Server virtual machine under UTM |
-| Linux | Your own kernel |
-
-`repl.c` uses the C standard library only. It builds and runs on native macOS
-and on native Linux too.
 
 ## Files
 

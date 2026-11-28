@@ -3,8 +3,7 @@
  *
  * Shared declarations for the paging translator.
  *
- * The program that links pagesim.c supplies the case list. This build supplies
- * the demo and worked-example cases in demo_cases.c.
+ * demo_cases.c holds the cases this program runs.
  *
  * The model is fixed. The README beside this file states it.
  */

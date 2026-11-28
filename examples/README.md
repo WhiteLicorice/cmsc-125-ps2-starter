@@ -1,10 +1,9 @@
 <!--no-pdf-->
 # Worked Examples
 
-This folder holds the worked examples for three Unit 1 subtopics. Problem
-Set 2 draws on Memory Mechanisms, Allocation, and Freeing in its Background
-section. Each subtopic has its own folder. Each folder holds its own `make` and
-`make check`.
+This folder holds the worked examples for three Unit 1 subtopics: Paging and
+Page Tables, Translation Lookaside Buffers, and Memory Replacement. Each
+subtopic has its own folder. Each folder holds its own `make` and `make check`.
 
 These examples aren't graded. They aren't part of the work you submit. Use them
 to see the mechanism before you write the code.
@@ -28,5 +27,5 @@ make clean
 with the recorded output. `make clean` removes the build output. Read the
 `README.md` in each folder for the model and the cases.
 
-Run these commands inside Ubuntu. The recorded output comes from that
-environment.
+The programs use only the C standard library. They run on Linux, on macOS, and
+in WSL2 Ubuntu. The recorded output comes from Ubuntu 24.04.
