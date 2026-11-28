@@ -158,7 +158,7 @@ typedef struct {
     long free;      /* the bytes in free blocks */
     long largest;   /* the size of the largest free block */
     long blocks;    /* how many free blocks there are */
-    long internal;  /* the bytes wasted inside the live blocks */
+    long internal;  /* the sum of unsplit remainders in the live blocks */
 } ps2_summary;
 
 /* Everything the allocator holds during a run. */

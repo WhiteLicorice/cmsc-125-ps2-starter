@@ -125,7 +125,7 @@ void ps2_report_summary(FILE *out, const ps2_summary *summary)
        See "The Summary Line" in the manual. */
 
     /* TODO: Write the external ratio with six decimals.
-       Divide the free bytes the largest block cannot reach by the free total.
+       Divide the free bytes outside the largest free block by the free total.
        Write 0.000000 when nothing is free.
        cases/frag/external_holes.script
        See "The Summary Line" in the manual. */
