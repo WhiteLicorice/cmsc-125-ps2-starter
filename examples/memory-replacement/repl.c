@@ -507,13 +507,6 @@ static int parse(struct model *m, int argc, char **argv)
             return -1;
         return 0;
     }
-    if (m->nrefs < 1 || m->nframe_counts < 1 || m->npols < 1)
-        return -1;
-
-    for (int i = 0; i < m->nframe_counts; i++) {
-        if (m->frame_count[i] < 1 || m->frame_count[i] > MAX_FRAMES)
-            return -1;
-    }
 
     return 0;
 }

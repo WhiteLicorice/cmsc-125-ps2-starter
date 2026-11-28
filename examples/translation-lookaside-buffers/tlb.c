@@ -352,13 +352,9 @@ static int run_model(struct model *m)
             return -1;
         if (last + g->size > (1 << m->vbits))
             return -1;
-        if (m->naccess + g->count * g->passes > MAX_ACCESS)
-            return -1;
     }
 
     build_trace(m);
-    if (m->naccess + m->nsegs > MAX_ACCESS)
-        return -1;
 
     memset(&s, 0, sizeof s);
     s.m = m;
@@ -454,10 +450,6 @@ static int parse(struct model *m, int argc, char **argv)
             m->entries = atoi(argv[++i]);
         } else if (strcmp(argv[i], "--asid") == 0 && i + 1 < argc) {
             m->asid = atoi(argv[++i]) ? 1 : 0;
-        } else if (strcmp(argv[i], "--tlb") == 0 && i + 1 < argc) {
-            m->tlb_ns = atoi(argv[++i]);
-        } else if (strcmp(argv[i], "--mem") == 0 && i + 1 < argc) {
-            m->mem_ns = atoi(argv[++i]);
         } else if (strcmp(argv[i], "--proc") == 0 && i + 1 < argc) {
             int index = proc_index(m, argv[++i]);
 
