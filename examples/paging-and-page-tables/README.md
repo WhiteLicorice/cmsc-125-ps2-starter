@@ -71,6 +71,9 @@ cc -std=c11 -Wall -Wextra -Werror
 | `faults` | `./pagesim faults` | One successful access, two protection faults, and one unmapped fault |
 | `sizes` | `./pagesim sizes` | The size of a linear page table in three configurations, and the two Sv32 levels |
 
+Sv32 is the RISC-V 32-bit paging scheme: a 32-bit virtual address, 4096-byte
+pages, and a two-level table of 1024 entries per level.
+
 Run the translator with no argument to print every case at once.
 
 ## Recorded Output
