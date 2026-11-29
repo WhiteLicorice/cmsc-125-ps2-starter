@@ -125,8 +125,8 @@ Python 3 with the command line tools.
 python3 --version
 ```
 
-If the command prints a version below 3.9, install a newer Python with Homebrew.
-The manual's Setup section gives the Homebrew commands.
+Below 3.9, install a newer Python with Homebrew. The manual's Setup section
+gives the Homebrew commands.
 
 ### Windows Through WSL2 Ubuntu
 
