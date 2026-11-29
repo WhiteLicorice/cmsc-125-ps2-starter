@@ -8,8 +8,9 @@ one placement policy. The translator turns an offset inside a segment into a
 physical address, or reports the fault the access raises. A script drives both.
 
 This project runs on Linux, on macOS, and on Windows through WSL2 Ubuntu. It
-maps memory with the POSIX `mmap` call. The C standard library and POSIX helpers
-such as `strtok_r` serve the rest of the program.
+maps memory with the Portable Operating System Interface (POSIX) `mmap` call.
+The C standard library and POSIX helpers such as `strtok_r` serve the rest of
+the program.
 
 ## Pair
 
@@ -117,11 +118,15 @@ The Xcode command line tools carry the compiler and `make`.
 xcode-select --install
 ```
 
-Check the Python 3 version. macOS ships Python 3 with the command line tools.
+Check the Python 3 version. The checks need Python 3.9 or newer. macOS ships
+Python 3 with the command line tools.
 
 ```bash
 python3 --version
 ```
+
+If the command prints a version below 3.9, install a newer Python with Homebrew.
+The manual's Setup section gives the Homebrew commands.
 
 ### Windows Through WSL2 Ubuntu
 

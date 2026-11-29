@@ -134,6 +134,10 @@ ps2_status ps2_script_load(const char *path, ps2_policy policy, ps2_script *out,
        cases/parse/dump_fields.script
        See "The Script File" in the manual. */
 
+    /* TODO: Refuse a stream that fails before the end of the file.
+       Write "ps2: cannot read script '<path>'".
+       See "The Script File" in the manual. */
+
     /* TODO: Refuse a script that holds no requests.
        Write "ps2: script holds no requests".
        cases/parse/no_requests.script
