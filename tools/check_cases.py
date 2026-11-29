@@ -634,7 +634,7 @@ def run_case(script_path, repo_root):
             problems.append(f"stderr: expected to find '{wanted}', got "
                             f"'{stderr.strip()}'")
 
-    lines = [line for line in stdout.splitlines() if line.strip()]
+    lines = stdout.splitlines()
     compare_output(lines, spec["stdout"], problems)
 
     # The derivation runs on the run's own output, whatever the case says, so
