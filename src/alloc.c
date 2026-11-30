@@ -66,7 +66,7 @@ ps2_status ps2_alloc_allocate(ps2_run *run, const char *handle, long size,
        See "The Free List" in the manual. */
 
     /* TODO: Record the chosen block's offset, not the payload address, as
-       the next fit cursor.
+       the next-fit cursor.
        cases/policy/tie_cursor_next.script
        See "Next Fit" in the manual. */
 
