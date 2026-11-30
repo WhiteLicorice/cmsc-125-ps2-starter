@@ -7,3 +7,6 @@ alloc B 1
 touch A
 freeat 16
 dump
+alloc C 8
+freeat 16
+dump

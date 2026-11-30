@@ -5,6 +5,7 @@ stdout seg heap base 8192 bound 2048 grow up prot rw-
 stdout seg stack base 12288 bound 512 grow down prot rw-
 stdout alloc A size 8 addr 16 block 24
 stdout free A addr 16 block 24
-stdout summary allocated 0 free 64 largest 64 blocks 1 internal 0 external 0.000000
+stdout alloc B size 8 addr 16 block 24
+stdout summary allocated 24 free 40 largest 40 blocks 1 internal 0 external 0.000000
 stdout result faulted
 stderr ps2: touch A: handle 'A' was released

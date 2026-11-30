@@ -1,0 +1,21 @@
+exit 0
+stdout arena 192 align 8 header 16 min_block 32 policy next
+stdout seg code base 4096 bound 1024 grow up prot r-x
+stdout seg heap base 8192 bound 2048 grow up prot rw-
+stdout seg stack base 12288 bound 512 grow down prot rw-
+stdout alloc A size 16 addr 16 block 32
+stdout alloc B size 16 addr 48 block 32
+stdout alloc X size 16 addr 80 block 32
+stdout alloc D size 16 addr 112 block 32
+stdout alloc E size 16 addr 144 block 32
+stdout alloc F size 16 addr 176 block 32
+stdout free X addr 80 block 32
+stdout alloc C size 16 addr 80 block 32
+stdout free E addr 144 block 32
+stdout free B addr 48 block 32
+stdout free C addr 80 block 32
+stdout dump 32 64 128 32
+stdout alloc G size 16 addr 144 block 32
+stdout dump 32 64
+stdout summary allocated 128 free 64 largest 64 blocks 1 internal 0 external 0.000000
+stdout result complete

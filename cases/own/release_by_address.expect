@@ -8,5 +8,8 @@ stdout alloc B size 1 addr 40 block 40
 stdout touch A addr 16
 stdout freeat 16 block 24
 stdout dump 0 24
+stdout alloc C size 8 addr 16 block 24
+stdout freeat 16 block 24
+stdout dump 0 24
 stdout summary allocated 40 free 24 largest 24 blocks 1 internal 16 external 0.000000
 stdout result complete

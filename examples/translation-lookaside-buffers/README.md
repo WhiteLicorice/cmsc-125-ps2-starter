@@ -67,7 +67,8 @@ The simulator implements the model below.
 - A hit costs one TLB lookup and the data access. A miss costs a TLB lookup, a
   page-table access, and the data access.
 - A switch between two processes empties the TLB, unless the run uses address
-  space identifiers.
+  space identifiers. An address space identifier is a process label stored in
+  each TLB entry.
 - The TLB holds 4 entries unless the case states another number.
 - One TLB lookup costs 1 ns. One main memory access costs 100 ns.
 - The effective access time is 1 ns for the lookup, plus 100 ns for the data
@@ -93,14 +94,17 @@ Without address space identifiers, an entry shows the page number alone. With
 them, an entry shows the process label and the page number, as in `A0`.
 
 The summary prints the access count, the hits, the misses, and the hit rate.
-It also prints the effective access time in nanoseconds. A second time figure
-is the effective access time of a machine with no TLB at all. The last figure
-is two memory accesses. A machine
-with no TLB reads the page table for every access.
+It also prints the effective access time in nanoseconds. The `no tlb` line is
+200 ns, the cost of two memory accesses. A machine with no TLB reads the page
+table for every access.
 
 ## The Cases
 
 The simulator runs the six cases below. It accepts no other case.
+
+A `ref` line lists the reads of each process. In `A walk 0,16,4,2`, process A
+starts at address 0. It reads 16 times in steps of 4 bytes, in each of 2
+passes.
 
 Each command below prints the text under it. The text is the expected output.
 
@@ -315,7 +319,7 @@ eat          126.00 ns
 no tlb       200.00 ns
 ```
 
-Each visit to a process starts cold. A misses on its first access, at
+Each visit to a process starts with an empty TLB. A misses on its first access, at
 access 1. The switch to B emptied the TLB, so B misses at access 5. The switch
 back to A emptied it again, so A misses again at access 9.
 

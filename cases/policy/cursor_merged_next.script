@@ -1,0 +1,18 @@
+arena 192
+seg code 4096 1024 up r-x
+seg heap 8192 2048 up rw-
+seg stack 12288 512 down rw-
+alloc A 16
+alloc B 16
+alloc X 16
+alloc D 16
+alloc E 16
+alloc F 16
+free X
+alloc C 16
+free E
+free B
+free C
+dump
+alloc G 16
+dump

@@ -4,4 +4,5 @@ seg heap 8192 2048 up rw-
 seg stack 12288 512 down rw-
 alloc A 8
 free A
+alloc B 8
 touch A

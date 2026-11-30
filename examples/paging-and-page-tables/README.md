@@ -5,8 +5,8 @@
 this program runs. A translation case prints one page table and one table of
 translated addresses. The size case prints the size of a linear page table in
 three configurations. The recorded output of every case is in `expected/`.
-Every case runs on the same model, so the same input always produces the same
-output on every host.
+The three translation cases run on the model below. Every case produces the
+same output on every host.
 
 ## The Model
 
@@ -22,6 +22,11 @@ The translator uses one fixed model.
 - A zero valid bit marks an unmapped page. An access through it faults.
 - An entry with `valid` 1 holds a PFN, a protection code, a present bit, a
   dirty bit, and an accessed bit.
+- The present bit records whether the page is in physical memory.
+- The dirty bit records whether a write changed the page after it was loaded.
+- The accessed bit records whether any access touched the page.
+- The translator prints these three bits. Its results depend on the valid bit
+  and the protection code only.
 - The protection code is three letters, R, W, and X, in that order. A dash
   marks a denied access.
 - The hardware copies the offset through unchanged.

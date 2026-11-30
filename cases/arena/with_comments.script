@@ -1,4 +1,4 @@
-arena 256  # the smallest arena the contract allows
+arena 256  # the arena size in bytes
 # the three rows, in the order the table lists them
 seg code 4096 1024 up r-x
 seg heap 8192 2048 up rw-

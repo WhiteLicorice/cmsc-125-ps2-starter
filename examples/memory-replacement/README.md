@@ -58,17 +58,30 @@ The simulator implements the model below.
   page. Every access is a load.
 - The frames start empty. The first access to a page is a miss.
 - A miss fills an empty frame when one exists. Otherwise the miss evicts one
-  resident page under the policy in force.
+  resident page under the policy in force. That page is the victim.
+- The optimal policy evicts the page whose next use is farthest ahead.
+- The first in, first out (FIFO) policy evicts the page that was loaded first.
+- The least recently used (LRU) policy evicts the page that has gone unused for
+  the longest.
 - A victim tie breaks to the lowest page number.
 - The random policy draws every victim from one fixed seed, so its trace
   repeats on every machine.
+- The clock policy keeps one use bit for each frame and a hand that points at
+  one slot. A slot is a frame's position in the trace.
 - The clock hand starts at slot 0 and moves forward one slot at a time. A
-  reference sets the use bit of its frame. On a miss, the hand clears use bits
-  until it finds one that's already clear, and it evicts that frame.
+  reference sets the use bit of its frame. On a miss with no empty frame, the
+  hand clears use bits until it finds one that's already clear, and it evicts
+  that frame.
+- After a miss fills or replaces a slot, the hand moves to the next slot.
 - The trace prints the frames in slot order. A dot marks an empty frame.
-- The fault path adds a TLB with two entries and a FIFO replacement rule. It
-  follows one load through the TLB, the page table, one page fault, and one
-  replacement. It clears the victim's present bit before it reuses the frame.
+- The fault path adds a translation lookaside buffer (TLB), a cache of recent
+  translations, with two entries and a FIFO replacement rule. It follows one
+  load through the TLB, the page table, one page fault, and one replacement. It
+  clears the victim's present bit before it reuses the frame.
+- A page-table entry (PTE) describes one page. Its present bit says whether the
+  page is in a frame.
+- Swap is the disk area that holds pages outside memory. A dirty page changed
+  in memory after it was loaded.
 
 ## The Cases
 
@@ -180,8 +193,9 @@ summary
 
 ### `belady`
 
-The second case runs one reference string under FIFO at three frames and at
-four frames.
+The second case runs one reference string under FIFO and under optimal, at
+three frames and at four frames. FIFO gets 3 hits with three frames and 2 hits
+with four. A policy that does worse with more frames shows Belady's anomaly.
 
 ```bash
 ./repl --case belady

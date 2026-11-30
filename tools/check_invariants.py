@@ -11,9 +11,9 @@ case corpus holds small cases and a fixed set of them:
 1. Two runs of one script agree byte for byte, and no line prints a host
    address. An offset into the arena or a physical address from the segment
    table is all the output may hold.
-2. A long stress trace keeps the arena tiled under every policy. The check
-   replays the run from its own output with the published runner, so the
-   corpus and the check agree about the contract.
+2. A long stress trace finishes and keeps the arena tiled under every policy.
+   The check replays the run from its own output with the published runner,
+   so the corpus and the check agree about the contract.
 3. The translation lines depend on the segment table and nothing else. The
    same translation requests under three policies give the same five lines,
    including the two fault lines.
@@ -145,7 +145,7 @@ def check_stress_tilings(work, scratch):
     problems = []
     for policy in ("first", "best", "next"):
         stdout, stderr, code = run_script(work, policy, path)
-        if code not in (0, 70):
+        if code != 0:
             problems.append(f"{policy}: the run failed with exit {code}: "
                             f"{stderr.strip()}")
             continue
