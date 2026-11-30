@@ -1,2 +1,5 @@
 # Build output. The documented make targets write this in this directory.
 pagesim
+
+# The comparison file that make check writes. A stopped run does not remove it.
+/case.out

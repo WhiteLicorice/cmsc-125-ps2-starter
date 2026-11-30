@@ -34,12 +34,10 @@
  * tables for its workload.
  */
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 #define MAX_REFS   64
 #define MAX_FRAMES 8
-#define MAX_ARGS   128
 
 enum policy { OPT, FIFO, RAND, LRU, CLOCK };
 
@@ -67,7 +65,6 @@ struct model {
 
     int  fp_frames;
     int  fp_resident[MAX_FRAMES];
-    int  fp_nresident;
     int  fp_tlb_vpn[MAX_FRAMES];
     int  fp_tlb_frame[MAX_FRAMES];
     int  fp_ntlb;
@@ -368,194 +365,29 @@ static void run_faultpath(const struct model *m)
            "evictions 1, victim present bits cleared 1, write-backs %d\n", dirty ? 1 : 0);
 }
 
-static int parse_numbers(const char *text, int *out, int maximum)
-{
-    int n = 0;
-    const char *p = text;
-
-    while (*p != '\0') {
-        char *end = NULL;
-        long value = strtol(p, &end, 10);
-
-        if (end == p || value < 0)
-            return -1;
-        if (n >= maximum)
-            return -1;
-        out[n++] = (int)value;
-        p = end;
-        if (*p == ',')
-            p++;
-        else if (*p != '\0')
-            return -1;
-    }
-
-    return n;
-}
-
-/* Parse a list of vpn:frame pairs, separated by commas. */
-static int parse_pairs(const char *text, int *vpn, int *frame, int maximum)
-{
-    int n = 0;
-    const char *p = text;
-
-    while (*p != '\0') {
-        char *end = NULL;
-        long a = strtol(p, &end, 10);
-
-        if (end == p || *end != ':')
-            return -1;
-        p = end + 1;
-        long b = strtol(p, &end, 10);
-        if (end == p)
-            return -1;
-        if (n >= maximum)
-            return -1;
-        vpn[n] = (int)a;
-        frame[n] = (int)b;
-        n++;
-        p = end;
-        if (*p == ',')
-            p++;
-        else if (*p != '\0')
-            return -1;
-    }
-
-    return n;
-}
-
-static int parse_policy(const char *text, enum policy *out)
-{
-    if (strcmp(text, "optimal") == 0)  { *out = OPT;   return 0; }
-    if (strcmp(text, "fifo") == 0)     { *out = FIFO;  return 0; }
-    if (strcmp(text, "random") == 0)   { *out = RAND;  return 0; }
-    if (strcmp(text, "lru") == 0)      { *out = LRU;   return 0; }
-    if (strcmp(text, "clock") == 0)    { *out = CLOCK; return 0; }
-
-    return -1;
-}
-
-static int parse_policies(const char *text, struct model *m)
-{
-    char buf[128];
-    char *tok;
-
-    snprintf(buf, sizeof buf, "%s", text);
-    for (tok = strtok(buf, ","); tok != NULL; tok = strtok(NULL, ",")) {
-        if (m->npols >= MAX_FRAMES)
-            return -1;
-        if (parse_policy(tok, &m->pol[m->npols]) != 0)
-            return -1;
-        m->npols++;
-    }
-
-    return m->npols > 0 ? 0 : -1;
-}
-
-static int parse(struct model *m, int argc, char **argv)
-{
-    m->nrefs = 0;
-    m->nframe_counts = 0;
-    m->npols = 0;
-    m->faultpath = 0;
-    m->fp_tlb_size = 0;
-    m->fp_ndirty = 0;
-    m->fp_nresident = 0;
-    m->fp_ntlb = 0;
-
-    for (int i = 1; i < argc; i++) {
-        if (strcmp(argv[i], "--ref") == 0 && i + 1 < argc) {
-            m->nrefs = parse_numbers(argv[++i], m->ref, MAX_REFS);
-            if (m->nrefs < 1)
-                return -1;
-        } else if (strcmp(argv[i], "--frames") == 0 && i + 1 < argc) {
-            m->nframe_counts = parse_numbers(argv[++i], m->frame_count, MAX_FRAMES);
-            if (m->nframe_counts < 1)
-                return -1;
-        } else if (strcmp(argv[i], "--policy") == 0 && i + 1 < argc) {
-            if (parse_policies(argv[++i], m) != 0)
-                return -1;
-        } else if (strcmp(argv[i], "--faultpath") == 0) {
-            m->faultpath = 1;
-        } else if (strcmp(argv[i], "--fp-frames") == 0 && i + 1 < argc) {
-            m->fp_frames = atoi(argv[++i]);
-        } else if (strcmp(argv[i], "--fp-resident") == 0 && i + 1 < argc) {
-            m->fp_nresident = parse_numbers(argv[++i], m->fp_resident, MAX_FRAMES);
-            if (m->fp_nresident < 1)
-                return -1;
-        } else if (strcmp(argv[i], "--fp-tlb") == 0 && i + 1 < argc) {
-            m->fp_ntlb = parse_pairs(argv[++i], m->fp_tlb_vpn, m->fp_tlb_frame,
-                                     MAX_FRAMES);
-            if (m->fp_ntlb < 0)
-                return -1;
-        } else if (strcmp(argv[i], "--fp-tlb-size") == 0 && i + 1 < argc) {
-            m->fp_tlb_size = atoi(argv[++i]);
-        } else if (strcmp(argv[i], "--fp-dirty") == 0 && i + 1 < argc) {
-            m->fp_ndirty = parse_numbers(argv[++i], m->fp_dirty, MAX_FRAMES);
-            if (m->fp_ndirty < 0)
-                return -1;
-        } else if (strcmp(argv[i], "--fp-va") == 0 && i + 1 < argc) {
-            m->fp_va = (unsigned int)strtoul(argv[++i], NULL, 0);
-        } else {
-            return -1;
-        }
-    }
-
-    if (m->faultpath) {
-        if (m->fp_frames < 1 || m->fp_nresident != m->fp_frames)
-            return -1;
-        if (m->fp_tlb_size < 1)
-            return -1;
-        return 0;
-    }
-
-    return 0;
-}
-
-static const char *case_body(const char *name)
-{
-    static const struct {
-        const char *name;
-        const char *body;
-    } cases[] = {
-        { "policies",
-          "--ref 0,1,2,0,1,3,0,1,2,4,0,1 --frames 3"
-          " --policy optimal,fifo,random,lru,clock" },
-        { "belady",
-          "--ref 1,2,3,4,1,2,5,1,2,3,4,5 --frames 3,4"
-          " --policy fifo,optimal" },
-        { "faultpath",
-          "--faultpath --fp-frames 3 --fp-resident 2,5,7 --fp-tlb-size 2"
-          " --fp-tlb 5:1,7:2 --fp-dirty 2 --fp-va 0x00003044" },
-    };
-
-    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++)
-        if (strcmp(cases[i].name, name) == 0)
-            return cases[i].body;
-
-    return NULL;
-}
-
-static int split_words(char *line, char **out, int maximum)
-{
-    int n = 0;
-    char *p = line;
-
-    while (*p != '\0') {
-        while (*p == ' ')
-            p++;
-        if (*p == '\0')
-            break;
-        if (n >= maximum)
-            return -1;
-        out[n++] = p;
-        while (*p != '\0' && *p != ' ')
-            p++;
-        if (*p != '\0')
-            *p++ = '\0';
-    }
-
-    return n;
-}
+static const struct model cases[] = {
+    {
+        .name = "policies",
+        .nrefs = 12, .ref = { 0, 1, 2, 0, 1, 3, 0, 1, 2, 4, 0, 1 },
+        .nframe_counts = 1, .frame_count = { 3 },
+        .npols = 5, .pol = { OPT, FIFO, RAND, LRU, CLOCK },
+    },
+    {
+        .name = "belady",
+        .nrefs = 12, .ref = { 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 },
+        .nframe_counts = 2, .frame_count = { 3, 4 },
+        .npols = 2, .pol = { FIFO, OPT },
+    },
+    {
+        .name = "faultpath",
+        .faultpath = 1,
+        .fp_frames = 3, .fp_resident = { 2, 5, 7 },
+        .fp_tlb_size = 2, .fp_ntlb = 2,
+        .fp_tlb_vpn = { 5, 7 }, .fp_tlb_frame = { 1, 2 },
+        .fp_ndirty = 1, .fp_dirty = { 2 },
+        .fp_va = 0x00003044,
+    },
+};
 
 static void usage(void)
 {
@@ -566,7 +398,7 @@ static void usage(void)
 }
 
 /* Run one model: every policy at every frame count, then the summary. */
-static int run_model(struct model *m)
+static void run_model(struct model *m)
 {
     struct result results[MAX_FRAMES * MAX_FRAMES];
     int n = 0;
@@ -575,7 +407,7 @@ static int run_model(struct model *m)
 
     if (m->faultpath) {
         run_faultpath(m);
-        return 0;
+        return;
     }
 
     printf("model: page 4 KiB, reference");
@@ -596,47 +428,23 @@ static int run_model(struct model *m)
         printf("  %-8s %6d  %5d  %6d  %7.2f%%\n", policy_name(results[i].pol),
                results[i].frames, results[i].hits, results[i].misses,
                100.0 * results[i].hits / m->nrefs);
-
-    return 0;
 }
 
 int main(int argc, char **argv)
 {
-    struct model model;
-    char body[512];
-    char *expanded[MAX_ARGS];
-    int expanded_count = 0;
-    int added;
-    const char *source;
-
     if (argc != 3 || strcmp(argv[1], "--case") != 0) {
         usage();
         return 1;
     }
 
-    source = case_body(argv[2]);
-    if (source == NULL) {
-        fprintf(stderr, "repl: no case named %s\n", argv[2]);
-        return 1;
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
+        if (strcmp(cases[i].name, argv[2]) == 0) {
+            struct model model = cases[i];
+            run_model(&model);
+            return 0;
+        }
     }
 
-    memset(&model, 0, sizeof model);
-    snprintf(model.name, sizeof model.name, "%s", argv[2]);
-    snprintf(body, sizeof body, "%s", source);
-
-    expanded[expanded_count++] = argv[0];
-    added = split_words(body, expanded + expanded_count,
-                        MAX_ARGS - expanded_count);
-    if (added < 0) {
-        fprintf(stderr, "repl: the case has too many arguments\n");
-        return 1;
-    }
-    expanded_count += added;
-
-    if (parse(&model, expanded_count, expanded) != 0) {
-        fprintf(stderr, "repl: the case is not valid\n");
-        return 1;
-    }
-
-    return run_model(&model) == 0 ? 0 : 1;
+    fprintf(stderr, "repl: no case named %s\n", argv[2]);
+    return 1;
 }
