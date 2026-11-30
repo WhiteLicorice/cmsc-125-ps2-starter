@@ -682,12 +682,14 @@ def main():
     for script_path in script_files:
         try:
             name, problems = run_case(script_path, repo_root)
-        except CaseError as error:
+        except Exception as error:  # one broken case must not hide the rest
             try:
                 name = script_path.relative_to(repo_root)
             except ValueError:
                 name = script_path
-            problems = [str(error)]
+            problems = [str(error) if isinstance(error, CaseError) else
+                        "the case could not run: "
+                        f"{type(error).__name__}: {error}"]
         if problems:
             failures.append(name)
             print(f"[FAIL] {name}")

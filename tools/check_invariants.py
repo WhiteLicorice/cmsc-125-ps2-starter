@@ -237,7 +237,7 @@ def main():
         for title, check in CHECKS:
             try:
                 problem = check(work, scratch)
-            except (OSError, subprocess.SubprocessError) as error:
+            except Exception as error:  # run every check
                 problem = f"the check could not run: {error}"
             if problem:
                 failures += 1
