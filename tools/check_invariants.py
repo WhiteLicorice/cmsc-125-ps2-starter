@@ -58,13 +58,36 @@ def load_checker(work):
 
 
 def run_script(work, policy, name):
+    # A byte that is not UTF-8 is replaced, so a check can still report it.
     result = subprocess.run(["./run", "--policy", policy, name], cwd=work,
-                            capture_output=True, text=True, timeout=TIMEOUT)
+                            capture_output=True, encoding="utf-8",
+                            errors="replace", timeout=TIMEOUT)
     return result.stdout, result.stderr, result.returncode
 
 
 def lines_of(text):
     return [line for line in text.splitlines() if line.strip()]
+
+
+def address_problem(line):
+    """Returns what is wrong with the address on an output line, or ""."""
+    fields = line.split()
+    if "addr" not in fields:
+        return ""
+    if fields[0] in ("alloc", "free", "freeat", "touch"):
+        limit = MACHINE["arena"]
+        kind, space = "an arena offset", "the arena"
+    elif fields[0] == "translate":
+        limit = MAX_PHYS
+        kind, space = "a decimal physical address", "physical memory"
+    else:
+        return ""
+    text = (fields + [""])[fields.index("addr") + 1]
+    if not text.isdecimal():
+        return f"holds an address that is not {kind}"
+    if int(text) > limit:
+        return f"holds an address past {space}"
+    return ""
 
 
 def check_two_runs_agree(work, scratch):
@@ -87,19 +110,10 @@ def check_two_runs_agree(work, scratch):
         if first != second:
             problems.append(f"{policy}: two runs of one script disagree")
         for line in lines_of(first):
-            fields = line.split()
-            if fields and fields[0] in ("alloc", "free", "freeat", "touch"):
-                address = int(fields[fields.index("addr") + 1]) \
-                    if "addr" in fields else None
-                if address is not None and address > MACHINE["arena"]:
-                    problems.append(f"{policy}: '{line}' holds an address past "
-                                    "the arena")
-            if fields and fields[0] == "translate" and "addr" in fields:
-                address = int(fields[fields.index("addr") + 1])
-                if address > MAX_PHYS:
-                    problems.append(f"{policy}: '{line}' holds an address past "
-                                    "physical memory")
-    return "; ".join(problems)
+            problem = address_problem(line)
+            if problem:
+                problems.append(f"{policy}: '{line}' {problem}")
+    return "\n       ".join(problems)
 
 
 def make_stress():
@@ -138,8 +152,8 @@ def check_stress_tilings(work, scratch):
         found = []
         checker.derive(lines_of(stdout), MACHINE, policy, code, found)
         if found:
-            problems.append(f"{policy}: " + "; ".join(found[:4]))
-    return "; ".join(problems)
+            problems.append(f"{policy}: " + "\n       ".join(found[:4]))
+    return "\n       ".join(problems)
 
 
 def check_translation_independent(work, scratch):
@@ -193,7 +207,7 @@ def check_full_cycle(work, scratch):
     checker = load_checker(work)
     checker.derive(lines, {"arena": 256, "segments": MACHINE["segments"]},
                    "first", code, problems)
-    return "; ".join(problems)
+    return "\n       ".join(problems)
 
 
 CHECKS = [

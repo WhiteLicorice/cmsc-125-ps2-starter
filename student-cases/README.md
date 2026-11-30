@@ -9,7 +9,7 @@ A case you write earns marks.
 
 ## One Case, Three Files
 
-A case is a `.script` file with two neighbours.
+A case is a `.script` file with two neighbors.
 
 - `name.script` holds the machine rows and the requests.
 - `name.args` holds the command line, such as `--policy best`.

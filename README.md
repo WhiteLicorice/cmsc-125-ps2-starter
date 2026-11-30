@@ -3,7 +3,7 @@
 
 This C17 project is the starter for the CMSC 125 Problem Set 2 allocator and
 address translator. One program holds two machines. The allocator serves a
-fixed arena with a free list, splits blocks, coalesces neighbours, and follows
+fixed arena with a free list, splits blocks, coalesces neighbors, and follows
 one placement policy. The translator turns an offset inside a segment into a
 physical address, or reports the fault the access raises. A script drives both.
 
@@ -78,7 +78,7 @@ Analysis, and Collaboration.
 |---|---|
 | 0 | Every request ran. |
 | 65 | The program refused the command line or the script file. |
-| 70 | An ownership error, an allocation failure, or an arena-mapping failure. |
+| 70 | An ownership error, an allocation failure, an arena-mapping failure, or a report write failure. |
 
 ## The First Run
 

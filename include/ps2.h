@@ -236,7 +236,7 @@ ps2_status ps2_alloc_allocate(ps2_run *run, const char *handle, long size,
 
 /*
  * Releases the block a live handle owns, then coalesces it with the
- * neighbours it is adjacent to. Writes the released block's record to *out.
+ * neighbors it is adjacent to. Writes the released block's record to *out.
  * On a failure *diag holds the stated message.
  */
 ps2_status ps2_alloc_release(ps2_run *run, const char *handle,

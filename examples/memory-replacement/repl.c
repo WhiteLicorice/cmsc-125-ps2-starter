@@ -309,7 +309,7 @@ static void run_faultpath(const struct model *m)
         printf(" none");
     for (int i = 0; i < m->fp_ndirty; i++)
         printf("%s%d", i ? ", " : " ", m->fp_dirty[i]);
-    printf("; every other page is clean\n\n");
+    printf(". Every other page is clean\n\n");
 
     printf("load  0x%08x (vpn %d, offset %d)\n\n", m->fp_va, vpn, offset);
 

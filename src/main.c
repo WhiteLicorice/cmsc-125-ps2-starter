@@ -1,13 +1,14 @@
 /*
  * main.c: the given program entry point. Do not edit.
  *
- * It reads the command line, loads the script, maps the arena, walks the
- * request list, prints every line of the report, and maps the result onto the
- * exit codes the manual states.
+ * It reads the command line, loads the script, and maps the arena. It then
+ * walks the request list and prints every line of the report. Last, it maps the
+ * result onto the exit codes the manual states.
  *
  *   0    every request ran
  *   65   the command line or the script file was refused
- *   70   an ownership error, the arena ran out, or the arena could not be mapped
+ *   70   an ownership error, the arena ran out, the arena could not be mapped,
+ *        or the report could not be written
  *
  * The request loop stays here so that the four modules you write hold the
  * mechanism and the output, and nothing else.
@@ -50,6 +51,7 @@ int main(int argc, char **argv)
     const char *path = NULL;
     int policy_given = 0;
     int faulted = 0;
+    int written;
     size_t i;
     int arg;
 
@@ -184,11 +186,14 @@ int main(int argc, char **argv)
     ps2_alloc_summary(&run, &run.summary);
     ps2_report_summary(stdout, &run.summary);
     ps2_report_result(stdout, faulted);
-    fflush(stdout);
+    written = fflush(stdout) == 0 && !ferror(stdout);
 
     if (faulted) {
         fprintf(stderr, "%s\n", diag.text);
+    }
+    if (!written) {
+        fprintf(stderr, "ps2: cannot write the report\n");
         return PS2_EXIT_FAULT;
     }
-    return PS2_EXIT_OK;
+    return faulted ? PS2_EXIT_FAULT : PS2_EXIT_OK;
 }

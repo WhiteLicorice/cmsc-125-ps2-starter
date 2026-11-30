@@ -16,7 +16,7 @@ An .expect file holds one directive on each line:
 
 Every line the program writes to standard output is compared, in order and
 exactly, with the stdout directives. That comparison alone would let a case
-file and a broken program agree, so the runner also derives the run's own
+file and a broken program agree. The runner therefore also derives the run's own
 numbers from its own output and checks them:
 
   * The arena line states the contract's alignment, header, and split threshold.
@@ -397,9 +397,9 @@ def derive(lines, machine, policy, exit_code, problems):
             elif block != needed and block - needed >= MIN_BLOCK:
                 problems.append(
                     f"{label}: '{handle}' has a block of {block} for a request "
-                    f"that needs {needed}, and the {block - needed} bytes left "
-                    f"over would hold a block of {MIN_BLOCK} or more, so it had "
-                    "to split")
+                    f"that needs {needed}. The {block - needed} bytes left over "
+                    f"can hold a block of {MIN_BLOCK} or more, so the block "
+                    "had to split.")
             if arena is not None and size > arena:
                 problems.append(f"{label}: '{handle}' asks for {size} bytes from "
                                 f"an arena of {arena}")
@@ -637,8 +637,8 @@ def run_case(script_path, repo_root):
     lines = stdout.splitlines()
     compare_output(lines, spec["stdout"], problems)
 
-    # The derivation runs on the run's own output, whatever the case says, so
-    # a case file and a wrong program cannot agree their way to a pass.
+    # The derivation runs on the run's own output, whatever the case says. A
+    # case file and a wrong program then cannot agree their way to a pass.
     if any(ARENA_RE.match(line) or SUMMARY_RE.match(line) for line in lines):
         derive(lines, machine, policy, code, problems)
 

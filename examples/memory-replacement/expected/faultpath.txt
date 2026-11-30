@@ -2,7 +2,7 @@ case: faultpath
 model: page 4 KiB, frames 3, tlb 2 entries fifo, replacement fifo
        the frames hold pages 2, 5, 7 in load order
        the tlb holds, oldest first, vpn 5 -> frame 1 and vpn 7 -> frame 2
-       the dirty pages are 2; every other page is clean
+       the dirty pages are 2. Every other page is clean
 
 load  0x00003044 (vpn 3, offset 68)
 

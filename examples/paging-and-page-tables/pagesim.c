@@ -4,9 +4,9 @@
  * A deterministic paging translator.
  *
  * This file holds the model and the printer. The case list is linked in from
- * the build. A case is either a translation case, which prints a page table
- * and a table of translated addresses, or a size case, which prints the size
- * of a linear page table in three configurations.
+ * the build. A case is either a translation case or a size case. A translation
+ * case prints a page table and a table of translated addresses. A size case
+ * prints the size of a linear page table in three configurations.
  *
  * The build links demo_cases.c:
  *   cc -std=c11 -Wall -Wextra -Werror -o pagesim pagesim.c demo_cases.c
