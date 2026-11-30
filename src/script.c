@@ -52,7 +52,7 @@ ps2_status ps2_script_load(const char *path, ps2_policy policy, ps2_script *out,
        Accept 64 to 65536 bytes.
        Write "ps2: script line N: arena must be a multiple of 8, from 64 to 65536".
        cases/parse/arena_size.script
-       See "The Alignment Rule" in the manual. */
+       See "The Arena Row" in the manual. */
 
     /* TODO: Refuse an arena row after the first request.
        Write "ps2: script line N: the arena comes before the first request".
@@ -120,7 +120,7 @@ ps2_status ps2_script_load(const char *path, ps2_policy policy, ps2_script *out,
     /* TODO: Read a freeat address as a count of 0 or more.
        Write "ps2: script line N: address must be 0 or greater".
        cases/parse/freeat_address.script
-       See "Freeing by Address" in the manual. */
+       See "The Requests" in the manual. */
 
     /* TODO: Read a translate request.
        Refuse a name that is not a segment.

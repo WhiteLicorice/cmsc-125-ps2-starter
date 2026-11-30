@@ -315,9 +315,9 @@ eat          126.00 ns
 no tlb       200.00 ns
 ```
 
-Each visit to a process starts cold. A misses on its first access, at access
-1. The switch to B emptied the TLB, so B misses at access 5. The switch back to
-A emptied it again, so A misses again at access 9.
+Each visit to a process starts cold. A misses on its first access, at
+access 1. The switch to B emptied the TLB, so B misses at access 5. The switch
+back to A emptied it again, so A misses again at access 9.
 
 ### `switch-asid`
 
