@@ -213,7 +213,7 @@ def check_full_cycle(work, scratch):
 CHECKS = [
     ("two runs agree byte for byte, with no host address",
      check_two_runs_agree),
-    ("a long stress trace keeps the arena tiled",
+    ("a long stress trace leaves no gap or overlap in the arena",
      check_stress_tilings),
     ("the translation lines do not depend on the policy",
      check_translation_independent),
