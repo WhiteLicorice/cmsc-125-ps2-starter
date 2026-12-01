@@ -177,7 +177,7 @@ def check_translation_independent(work, scratch):
         return ("the translation lines changed with the placement policy: "
                 f"{outputs[0]} then {outputs[1]} then {outputs[2]}")
     if len(outputs[0]) != 5:
-        return (f"the run printed {len(outputs[0])} translation lines, "
+        return (f"the translation line count is {len(outputs[0])}, "
                 "expected five")
     return ""
 
