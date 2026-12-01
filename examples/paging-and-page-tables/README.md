@@ -4,7 +4,8 @@
 `pagesim.c` is a deterministic paging translator. `demo_cases.c` holds the cases
 this program runs. A translation case prints one page table and one table of
 translated addresses. The size case prints the size of a linear page table in
-three configurations. The recorded output of every case is in `expected/`.
+three configurations. It also prints the two Sv32 levels. The recorded output of
+every case is in `expected/`.
 The three translation cases run on the model below. Every case produces the
 same output on every host.
 

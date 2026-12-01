@@ -70,7 +70,8 @@ make clean                # remove the build directory
 `check.sh` is the complete public automated check. No hidden suite exists. Read
 `tools/check_cases.py` before you trust a green run. The checks set the
 Implementation Correctness band. The other three rubric rows are graded by
-reading.
+reading. Your own case, its failing record, and the protected files can also
+change that band, as the manual's rubric states.
 
 ## Exit Codes
 
@@ -141,7 +142,7 @@ or later, and Windows 11, both work.
 
 Confirm that **Virtual Machine Platform** and **Windows Subsystem for Linux** are
 both enabled under **Windows Features**. The search box gets you there fastest.
-Select both boxes if they are clear. Restart when Windows asks.
+If a box is empty, select it. Restart when Windows asks.
 Both features need virtualization enabled in your PC's firmware. When that setting
 is off, the install line fails with an error about virtualization.
 
