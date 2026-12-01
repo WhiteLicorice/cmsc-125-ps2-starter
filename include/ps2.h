@@ -55,6 +55,7 @@
 
 /* Limits. A script that breaks one is refused before anything runs. */
 #define PS2_MAX_HANDLES 256
+/* The capacity of the dump arrays in main.c. */
 #define PS2_MAX_BLOCKS 2048
 #define PS2_MAX_REQUESTS 2048
 #define PS2_MAX_NAME 15

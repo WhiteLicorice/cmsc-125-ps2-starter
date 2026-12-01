@@ -189,7 +189,7 @@ void ps2_alloc_summary(const ps2_run *run, ps2_summary *out)
        cases/frag/internal_waste.script
        See "The Summary Line" in the manual. */
 
-    /* TODO: Walk the free list once.
+    /* TODO: Compute the free totals in one walk of the free list.
        cases/frag/ratio_goes_to_zero.script
        See "The Free List" in the manual. */
 

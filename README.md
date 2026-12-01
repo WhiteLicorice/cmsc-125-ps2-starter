@@ -14,7 +14,7 @@ fields with the POSIX call `strtok_r`.
 
 ## Pair
 
-Enter two names below. An assigned trio adds one entry.
+Enter two names below. A group of three adds one entry.
 
 - Full Name (`@github-username`)
 - Full Name (`@github-username`)
@@ -130,14 +130,25 @@ gives the Homebrew commands.
 
 ### Windows Through WSL2 Ubuntu
 
-Use Windows 10 version 2004 or later, or Windows 11. Open PowerShell as an
-administrator, then install the Ubuntu 24.04 release.
+Check the Windows version first. Run this line in PowerShell.
+
+```powershell
+winver
+```
+
+The window it opens shows your Windows version and build. Windows 10 version 2004
+or later, and Windows 11, both work.
+
+Confirm that **Virtual Machine Platform** and **Windows Subsystem for Linux** are
+both enabled under **Windows Features**. The search box gets you there fastest.
+Both features need virtualization enabled in your PC's firmware. When that setting
+is off, the install line fails with an error about virtualization.
+
+Open PowerShell as an administrator, then install the Ubuntu 24.04 release.
 
 ```powershell
 wsl --install -d Ubuntu-24.04
 ```
-
-The `-d` flag selects the release, so this installs Ubuntu 24.04.
 
 Restart Windows when the installer asks. After restart, **Ubuntu 24.04 LTS**
 opens from the Start menu for the first launch. Create the Linux account and
@@ -184,10 +195,12 @@ The runner compares every output line exactly. It also derives the run's own
 numbers from its own output.
 
 It checks the alignment of each address and the size of each block against the
-split rule. It checks that the live blocks and the free list cover the arena
-with no gap or overlap. It checks every dump against the free space the live
-blocks leave. It checks the summary against those blocks and every translation
-against its segment row. A case file that agrees with a wrong program still fails.
+split rule. It checks the live blocks and the free list after every allocation,
+at every dump line, and at the end of the run. No gap or overlap may remain. It
+checks every dump against the free space the live blocks leave. It checks the
+summary against those blocks and every translation against its segment row. The
+derived numbers must agree. A case file that agrees with a wrong program still
+fails.
 
 `check.sh` runs the four invariant checks after the public cases. They cover
 byte-identical runs, arena stress, translation independence, and arena reuse.

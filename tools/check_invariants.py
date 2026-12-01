@@ -2,8 +2,7 @@
 """
 check_invariants.py: checks the invariants outside the published case corpus.
 
-These checks are part of the check. `check.sh` runs them after the public
-corpus.
+`check.sh` runs these checks after the public corpus.
 
 These checks cover claims the case corpus cannot state by itself. The
 case corpus holds small cases and a fixed set of them:
