@@ -175,7 +175,10 @@ def check_translation_independent(work, scratch):
         return "the run printed no translation lines"
     if outputs[0] != outputs[1] or outputs[0] != outputs[2]:
         return ("the translation lines changed with the placement policy: "
-                f"{outputs[0]} then {outputs[1]}")
+                f"{outputs[0]} then {outputs[1]} then {outputs[2]}")
+    if len(outputs[0]) != 5:
+        return (f"the run printed {len(outputs[0])} translation lines, "
+                "expected five")
     return ""
 
 
