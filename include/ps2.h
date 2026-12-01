@@ -55,11 +55,19 @@
 
 /* Limits. A script that breaks one is refused before anything runs. */
 #define PS2_MAX_HANDLES 256
-/* The capacity of the dump arrays in main.c. */
-#define PS2_MAX_BLOCKS 2048
 #define PS2_MAX_REQUESTS 2048
 #define PS2_MAX_NAME 15
 #define PS2_MAX_LINE 511
+
+/* ------------------------------------------------------------------ */
+/* The dump arrays in main.c.                                          */
+/* ------------------------------------------------------------------ */
+
+/*
+ * The capacity of the dump arrays. It matches the request limit, so one
+ * dump can list every block a script can create.
+ */
+#define PS2_MAX_BLOCKS 2048
 
 /* Exit codes. main maps a ps2_status onto one of these. */
 #define PS2_EXIT_OK 0
@@ -162,7 +170,10 @@ typedef struct {
     long internal;  /* the sum of unsplit remainders in the live blocks */
 } ps2_summary;
 
-/* Everything the allocator holds during a run. */
+/*
+ * The script, the handle records, and the summary. The free-list head and the
+ * next-fit cursor live in alloc.c.
+ */
 typedef struct {
     const ps2_script *script;
     ps2_allocation allocations[PS2_MAX_HANDLES];

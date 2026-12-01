@@ -11,7 +11,7 @@
  * next free block. A link of -1 ends the free list. The payload starts 16
  * bytes past the block. That sum is the address the allocator hands out.
  *
- *   offset 0                block size
+ *   offset 0
  *   |<---------------------- size ---------------------->|
  *   +----------------+----------------+------------------+
  *   | size (8 bytes) | next (8 bytes) | payload          |

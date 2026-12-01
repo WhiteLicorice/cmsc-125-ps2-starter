@@ -48,6 +48,6 @@ make
 
 The rubric asks for the failing record, not only a green case. Break one
 mechanism in `src/`, run `./check.sh student-cases`, and keep the output that
-names your case. Revert the break. Paste the record into `ANALYSIS.md`.
+shows which case failed. Revert the break. Paste the record into `ANALYSIS.md`.
 
 A case that stays green with the defect present proves nothing.

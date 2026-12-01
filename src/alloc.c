@@ -113,7 +113,7 @@ ps2_status ps2_alloc_release(ps2_run *run, const char *handle,
 ps2_status ps2_alloc_release_at(ps2_run *run, long address,
                                 ps2_allocation *out, ps2_diag *diag)
 {
-    /* TODO: Find a live block at the address the allocator handed out.
+    /* TODO: Refuse an address that was never handed out.
        Write "ps2: freeat <address>: no block was handed out at <address>".
        cases/own/foreign_pointer.script
        See "Freeing by Address" in the manual. */

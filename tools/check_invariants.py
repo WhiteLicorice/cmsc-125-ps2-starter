@@ -4,8 +4,8 @@ check_invariants.py: checks the invariants outside the published case corpus.
 
 `check.sh` runs these checks after the public corpus.
 
-These checks cover claims the case corpus cannot state by itself. The
-case corpus holds small cases and a fixed set of them:
+These checks cover claims the case corpus cannot state by itself. The case
+corpus holds small, fixed cases. These four checks cover the rest:
 
 1. Two runs of one script agree byte for byte, and no line prints a host
    address. An offset into the arena or a physical address from the segment

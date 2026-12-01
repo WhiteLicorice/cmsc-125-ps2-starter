@@ -44,7 +44,7 @@ Build the translator:
 make
 ```
 
-Build every case. Run it. Compare the output:
+Build the program. Run every case and compare the output:
 
 ```bash
 make check

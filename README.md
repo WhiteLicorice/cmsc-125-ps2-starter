@@ -68,9 +68,9 @@ make clean                # remove the build directory
 `./run` passes its arguments to the binary.
 
 `check.sh` is the complete public automated check. No hidden suite exists. Read
-`tools/check_cases.py` before you trust a green run. The rubric separately
-assesses Implementation Correctness, Structure and Free-List Discipline, Joint
-Analysis, and Collaboration.
+`tools/check_cases.py` before you trust a green run. The checks set the
+Implementation Correctness band. The other three rubric rows are graded by
+reading.
 
 ## Exit Codes
 
@@ -112,7 +112,7 @@ On another Linux distribution, install a C compiler, `make`, `git`, and Python
 
 ### macOS
 
-The Xcode command line tools carry the compiler and `make`.
+The Xcode command line tools carry the compiler, `make`, and Git.
 
 ```bash
 xcode-select --install
@@ -141,6 +141,7 @@ or later, and Windows 11, both work.
 
 Confirm that **Virtual Machine Platform** and **Windows Subsystem for Linux** are
 both enabled under **Windows Features**. The search box gets you there fastest.
+Select both boxes if they are clear. Restart when Windows asks.
 Both features need virtualization enabled in your PC's firmware. When that setting
 is off, the install line fails with an error about virtualization.
 
@@ -195,12 +196,12 @@ The runner compares every output line exactly. It also derives the run's own
 numbers from its own output.
 
 It checks the alignment of each address and the size of each block against the
-split rule. It checks the live blocks and the free list after every allocation,
-at every dump line, and at the end of the run. No gap or overlap may remain. It
-checks every dump against the free space the live blocks leave. It checks the
-summary against those blocks and every translation against its segment row. The
-derived numbers must agree. A case file that agrees with a wrong program still
-fails.
+split rule. It checks each allocation for overlap and for a block past the arena
+end. At every dump line and at the end of the run, it checks that the live and
+free blocks cover the arena with no gap or overlap. It checks every dump against
+the free space the live blocks leave. It checks the summary against those blocks
+and every translation against its segment row. The derived numbers must agree. A
+case file that agrees with a wrong program still fails.
 
 `check.sh` runs the four invariant checks after the public cases. They cover
 byte-identical runs, arena stress, translation independence, and arena reuse.

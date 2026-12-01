@@ -4,7 +4,7 @@
 # The script builds, then runs every case under the given folder. Each case
 # sets its own command line, its own expected exit code, and its own expected
 # output. The runner also derives the allocator's totals from the run itself,
-# so a case that agrees with a wrong expectation still fails.
+# so a wrong run still fails when the `.expect` file agrees with it.
 #
 #   ./check.sh                 run the published corpus in cases/
 #   ./check.sh student-cases   run the group's own cases in student-cases/
