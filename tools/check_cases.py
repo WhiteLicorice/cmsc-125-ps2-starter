@@ -24,8 +24,9 @@ numbers from its own output and checks them:
   * Each allocation address is a multiple of the alignment and sits one header
     past the block offset. The block either matches the request or remains whole
     because the split rule rejected division.
-  * Live blocks do not overlap. The live blocks and free list tile the arena
-    without gaps or double counts.
+  * Live blocks do not overlap. The runner checks the tiling after every
+    allocation, at every dump line, and at the end of the run. The live blocks
+    and the free list leave no gap and no double count.
   * Each dump lists only the free blocks left by the live blocks. It lists them
     in address order.
   * An allocation after a dump takes the block selected by the placement
@@ -422,6 +423,12 @@ def derive(lines, machine, policy, exit_code, problems):
             shown_free = None
             cursor = start
             live[handle] = (start, block, size)
+            if arena is not None:
+                _, overlap = gaps_of(live, arena)
+                if overlap is not None:
+                    problems.append(
+                        f"{label}: '{handle}' starts at {start}, which overlaps "
+                        f"a live block at {overlap[1]}")
             continue
 
         match = FREE_RE.match(line)
