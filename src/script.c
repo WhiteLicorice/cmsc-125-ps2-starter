@@ -52,7 +52,7 @@ ps2_status ps2_script_load(const char *path, ps2_policy policy, ps2_script *out,
        Accept 64 to 65536 bytes.
        Write "ps2: script line N: arena must be a multiple of 8, from 64 to 65536".
        cases/parse/arena_size.script
-       See "The Alignment Rule" in the manual. */
+       See "The Arena Row" in the manual. */
 
     /* TODO: Refuse an arena row after the first request.
        Write "ps2: script line N: the arena comes before the first request".
