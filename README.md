@@ -170,15 +170,17 @@ The one case your group writes lives under `student-cases/`. That folder holds a
 short README and an example in the same three-file form. Run it with
 `./check.sh student-cases`.
 
-The runner compares every output line exactly. It also derives the run's own
-numbers from its own output. It checks the alignment of each address and the
-size of each block against the split rule. It checks the tiling of the arena by
-the live blocks and the free list. It checks every dump against the free space
-the live blocks leave. It checks the summary against the tiling and every
-translation against its segment row. A case file can't hide a wrong total,
-split, or translation, because the runner derives them from the run. It can't
-check everything. It checks which block the policy took only when a `dump`
-shows the free list before that `alloc`. Check your expected lines against the
+The runner compares each output line exactly and skips blank lines. It also
+derives the run's own numbers from its output. It checks the alignment of each
+address. It rejects a block that is too small for its request, and a block that
+had to split and did not. At each `dump` and at the end of a run, it checks
+that live blocks don't overlap. It checks each dump against the free space the
+live blocks leave. It checks the summary against the printed blocks and each
+translation against its segment row. A case file can't hide a wrong translation,
+or a summary that disagrees with the printed blocks. It can't check everything.
+It can pass a split that the threshold forbids, and a block larger than the
+split rule gives. It checks which block the policy took only when a `dump`
+shows the free list before the `alloc`. Check your expected lines against the
 manual's rules by hand.
 
 `check.sh` runs the four invariant checks after the public cases. They cover

@@ -14,22 +14,23 @@ An .expect file holds one directive on each line:
     path <relative>      pass this script path in place of the case file
     argv <arguments>     run this command line instead of the case's own
 
-Every line the program writes to standard output is compared, in order and
-exactly, with the stdout directives. That comparison alone would let a case
-file and a broken program agree, so the runner also derives the run's own
-numbers from its own output and checks them:
+Each output line that isn't blank is compared, in order and exactly, with the
+stdout directives. Blank lines are skipped before the comparison. That
+comparison alone would let a case file and a broken program agree, so the
+runner also derives the run's own numbers from its own output and checks them:
 
   * The arena line states the contract's alignment, header, and split threshold.
     It also states the policy requested on the command line.
   * Each allocation address is a multiple of the alignment and sits one header
-    past the block offset. The block either matches the request or remains whole
-    because the split rule rejected division.
-  * Live blocks do not overlap. The live blocks and free list tile the arena
-    without gaps or double counts.
+    past the block offset. The runner rejects a block smaller than its request,
+    and a block that had to split and did not. A block larger than the split
+    rule gives still passes.
+  * At each `dump` and at the end of a run, live blocks do not overlap, and
+    the live blocks and free list tile the arena without gaps or double counts.
   * Each dump lists only the free blocks left by the live blocks. It lists them
     in address order.
-  * An allocation after a dump takes the block selected by the placement
-    policy from the free list shown in that dump.
+  * An allocation that directly follows a dump takes the block the placement
+    policy selects from the free list that dump showed.
   * The summary's allocated, free, largest, blocks, and internal values follow
     from the tiling. Its external ratio follows from free and largest.
   * Each translation's physical address follows from its segment row. Each
@@ -318,8 +319,8 @@ def derive(lines, machine, policy, exit_code, problems):
 
     Runs only when the program printed a report. Everything here follows from
     the lines themselves plus the contract's arithmetic. A case file can't
-    hide a wrong total, split, or translation, because these numbers come
-    from the run itself.
+    hide a wrong translation, or a summary that disagrees with the printed
+    blocks, because these numbers come from the run itself.
     """
     arena = machine["arena"]
     live = {}
@@ -639,7 +640,8 @@ def run_case(script_path, repo_root):
     compare_output(lines, spec["stdout"], problems)
 
     # The derivation runs on the run's own output, whatever the case says. A
-    # case file can't hide a wrong total, split, or translation this way.
+    # case file can't hide a wrong translation, or a summary that disagrees
+    # with the printed blocks, this way.
     if any(ARENA_RE.match(line) or SUMMARY_RE.match(line) for line in lines):
         derive(lines, machine, policy, code, problems)
 

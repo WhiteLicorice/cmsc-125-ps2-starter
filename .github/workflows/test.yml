@@ -39,6 +39,6 @@ jobs:
       - run: chmod +x run check.sh
 
       # check.sh is the complete public automated check. It builds the project
-      # and runs the published corpus. The runner compares every output line
-      # and derives the allocator's totals from the run itself.
+      # and runs the published corpus. The runner compares each output line
+      # that isn't blank and derives the run's own numbers from the run itself.
       - run: ./check.sh

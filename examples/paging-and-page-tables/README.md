@@ -5,8 +5,8 @@
 this program runs. A translation case prints one page table and one table of
 translated addresses. The size case prints the size of a linear page table in
 three configurations. The recorded output of every case is in `expected/`.
-Every case runs on the same model, so the same input always produces the same
-output on every host.
+The three translation cases use one model. The size case computes tables for
+other page sizes. Each case gives the same output on every host.
 
 ## The Model
 

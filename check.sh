@@ -3,10 +3,17 @@
 #
 # The script builds, then runs every case under the given folder. Each case
 # sets its own command line, its own expected exit code, and its own expected
-# output. The runner also derives the allocator's totals from the run itself.
-# A case file can't hide a wrong total, split, or translation, because the
-# runner derives them from the run. It checks which block the policy took only
-# when a `dump` shows the free list before that `alloc`.
+# output. The runner compares each output line that isn't blank, in order, and
+# derives the run's own numbers from its output. It checks the alignment of
+# each address. It rejects a block that is too small for its request, and a
+# block that had to split and did not. At each `dump` and at the end of a run,
+# it checks that live blocks don't overlap. It checks each dump against the
+# free space the live blocks leave, the summary against the printed blocks,
+# and each translation against its segment row. A case file can't hide a
+# wrong translation, or a summary that disagrees with the printed blocks. It
+# can't check everything. It can pass a split that the threshold forbids, and
+# a block larger than the split rule gives. It checks which block the policy
+# took only when a `dump` shows the free list before the `alloc`.
 #
 #   ./check.sh                 run the published corpus in cases/
 #   ./check.sh student-cases   run the group's own cases in student-cases/
