@@ -65,7 +65,8 @@ ps2_status ps2_alloc_allocate(ps2_run *run, const char *handle, long size,
        cases/arena/first_block.script
        See "The Free List" in the manual. */
 
-    /* TODO: Record the offset just handed out as the next fit cursor.
+    /* TODO: Record the offset of the block just handed out as the next fit
+       cursor. It is 16 below the address.
        cases/policy/tie_cursor_next.script
        See "Next Fit" in the manual. */
 

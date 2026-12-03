@@ -180,8 +180,8 @@ summary
 
 ### `belady`
 
-The second case runs one reference string under FIFO at three frames and at
-four frames.
+The second case runs one reference string under FIFO and under optimal
+replacement, each at three frames and at four frames.
 
 ```bash
 ./repl --case belady
