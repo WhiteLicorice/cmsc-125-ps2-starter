@@ -279,7 +279,7 @@ static void run_faultpath(const struct model *m)
         frames_after[i] = m->fp_resident[i];
     frames_after[victim_frame] = vpn;
 
-    /* The new entry leaves room for itself, so the oldest entries leave first. */
+    /* Keep one slot for the new entry. The oldest entries leave first. */
     int keep = m->fp_ntlb - (m->fp_tlb_size - 1);
 
     if (keep < 0)
