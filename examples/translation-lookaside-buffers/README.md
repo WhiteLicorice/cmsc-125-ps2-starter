@@ -3,7 +3,9 @@
 
 This folder holds one program. `tlb.c` is a translation lookaside buffer
 simulator. It implements the model below. It prints the TLB
-trace and the summary for one reference string. The program is deterministic.
+trace and the summary for one reference string. The eat case holds no
+reference string and prints a table of effective access times. The program is
+deterministic.
 The same command prints the same output on every machine.
 
 The program uses only the C standard library. It runs on Linux, on macOS, and

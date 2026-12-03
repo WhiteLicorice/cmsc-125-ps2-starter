@@ -84,6 +84,7 @@ ps2_status ps2_script_load(const char *path, ps2_policy policy, ps2_script *out,
        cases/parse/seg_prot.script
        cases/parse/seg_prot_read.script
        cases/parse/seg_prot_write.script
+       cases/parse/seg_prot_exec.script
        See "The Protection Field" in the manual. */
 
     /* TODO: Refuse a segment row after the table is complete.

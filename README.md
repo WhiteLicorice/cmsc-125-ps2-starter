@@ -81,12 +81,12 @@ Analysis, and Collaboration.
 
 ## The First Run
 
-A fresh clone builds without warnings. It reports `6/106 cases passed` and
+A fresh clone builds without warnings. It reports `6/107 cases passed` and
 exits 1. The same run reports 0 of the 4 invariant checks passed.
 The 6 passing cases test nothing you wrote. They check command-line refusals.
 `src/main.c` is complete, so it refuses a bad option before your code runs.
 
-The other 100 cases need `src/script.c`, `src/alloc.c`, `src/translate.c`, and
+The other 101 cases need `src/script.c`, `src/alloc.c`, `src/translate.c`, and
 `src/report.c`. The workflow in the Actions tab is red for the same reason. That
 state is correct for a starter. Your fork passes after you implement the four
 files.
@@ -161,7 +161,7 @@ Each command prints a version number. Python must be 3.9 or newer.
 
 ## The Corpus
 
-The 106 cases under `cases/` are the cases the instructor grades with. Each
+The 107 cases under `cases/` are the cases the instructor grades with. Each
 `.script` file holds a machine description and a list of requests. Each `.args`
 file holds the command line. Each `.expect` file holds the expected exit code,
 the expected diagnostic, and every expected output line.

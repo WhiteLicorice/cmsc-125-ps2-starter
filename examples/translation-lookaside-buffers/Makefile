@@ -5,8 +5,9 @@
 #   make clean    delete the simulator
 #
 # check compares each case's output against expected/<case>.txt. The simulator
-# is deterministic, so every comparison is exact. Each run prints the TLB trace
-# and the summary for one reference string.
+# is deterministic, so every comparison is exact. Five cases print the TLB
+# trace and the summary for one reference string. The eat case prints a table
+# of effective access times.
 
 CC      := cc
 CFLAGS  := -std=c11 -Wall -Wextra -Werror

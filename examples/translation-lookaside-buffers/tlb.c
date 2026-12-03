@@ -3,7 +3,8 @@
  *
  * A deterministic translation lookaside buffer simulator.
  *
- * The program prints one reference string's TLB trace and its summary. The
+ * Five of the six cases print one reference string's TLB trace and its
+ * summary. The eat case prints a table of effective access times. The
  * model is the one this folder's README defines:
  *
  *   - A virtual address is split into a virtual page number and an offset.
@@ -15,7 +16,8 @@
  *     address space identifiers.
  *   - A TLB lookup costs tlb_ns. A main memory access costs mem_ns.
  *
- * The reference string is built from the named case.
+ * The reference string is built from the named case. The eat case holds no
+ * reference string.
  *
  * Build:
  *   cc -std=c11 -Wall -Wextra -Werror tlb.c -o tlb
