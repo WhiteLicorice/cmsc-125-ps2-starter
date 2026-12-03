@@ -7,9 +7,9 @@ fixed arena with a free list, splits blocks, coalesces neighbours, and follows
 one placement policy. The translator turns an offset inside a segment into a
 physical address, or reports the fault the access raises. A script drives both.
 
-This project runs on Linux, on macOS, and on Windows through WSL2 Ubuntu. It
-maps memory with the POSIX `mmap` call. The C standard library and POSIX helpers
-such as `strtok_r` serve the rest of the program.
+This project runs on Linux, on macOS, and on Windows through WSL2 Ubuntu. The
+starter maps memory with the POSIX `mmap` call. You can split script fields
+with `strtok_r`. The C standard library serves the rest of the program.
 
 ## Pair
 
