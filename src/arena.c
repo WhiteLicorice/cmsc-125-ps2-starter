@@ -2,9 +2,9 @@
  * arena.c defines the arena and its block header accessors. Do not edit it.
  *
  * The program asks the operating system for one region, once, and never asks
- * again. The region is private and anonymous, so no host address reaches the
- * output. Every allocation address this program prints is an offset into the
- * arena.
+ * again. The region is private and anonymous, so it has no file behind it. Its
+ * host address can differ from run to run. Every allocation address this
+ * program prints is an offset into the arena, never that address.
  *
  * A block lives at some offset in the arena. Its first 16 bytes are its
  * header: an 8-byte size, which counts the header, and an 8-byte link to the

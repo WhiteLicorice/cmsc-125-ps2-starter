@@ -14,9 +14,8 @@ case corpus holds small cases and a fixed set of them:
 2. A long stress trace keeps the arena tiled under every policy. The check
    replays the run from its own output with the published runner, so the
    corpus and the check agree about the contract.
-3. The translation lines do not change with the policy. The
-   same translation requests under three policies give the same five lines,
-   including the two fault lines.
+3. The translation lines of one script are the same under all three
+   policies.
 4. Filling the arena with the smallest allocations and releasing them all
    returns the free list to one block of the whole arena. A byte is never lost
    and never invented.
@@ -131,7 +130,7 @@ def check_stress_tilings(work, scratch):
     problems = []
     for policy in ("first", "best", "next"):
         stdout, stderr, code = run_script(work, policy, path)
-        if code not in (0, 70):
+        if code != 0:
             problems.append(f"{policy}: the run failed with exit {code}: "
                             f"{stderr.strip()}")
             continue

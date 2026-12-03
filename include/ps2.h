@@ -161,7 +161,11 @@ typedef struct {
     long internal;  /* the sum of unsplit remainders in the live blocks */
 } ps2_summary;
 
-/* Everything the allocator holds during a run. */
+/*
+ * The run record. It holds the script, the handle records, and the summary.
+ * Keep the free-list head and the next fit cursor in your own `static`
+ * variables in `src/alloc.c`.
+ */
 typedef struct {
     const ps2_script *script;
     ps2_allocation allocations[PS2_MAX_HANDLES];
@@ -181,7 +185,8 @@ typedef struct {
 /*
  * Maps one arena of script->arena bytes, once. Call it after the script is
  * loaded and before anything else touches the arena. The mapping is private
- * and anonymous, so no host address reaches the output.
+ * and anonymous, so it has no file behind it. Its host address can differ from
+ * run to run. Print offsets into the arena, never that address.
  */
 void ps2_arena_open(const ps2_script *script);
 

@@ -171,17 +171,17 @@ short README and an example in the same three-file form. Run it with
 `./check.sh student-cases`.
 
 The runner compares each output line exactly and skips blank lines. It also
-derives the run's own numbers from its output. It checks the alignment of each
-address. It rejects a block that is too small for its request, and a block that
-had to split and did not. At each `dump` and at the end of a run, it checks
-that live blocks don't overlap. It checks each dump against the free space the
-live blocks leave. It checks the summary against the printed blocks and each
-translation against its segment row. A case file can't hide a wrong translation,
-or a summary that disagrees with the printed blocks. It can't check everything.
-It can pass a split that the threshold forbids, and a block larger than the
-split rule gives. It checks which block the policy took only when a `dump`
-shows the free list before the `alloc`. Check your expected lines against the
-manual's rules by hand.
+derives the run's own numbers from its output. It checks the alignment of
+each allocation address. It rejects a block that is too small for its request,
+and a block that had to split and did not. At each `dump` and at the end of a
+run, it checks that live blocks don't overlap. It checks each dump against the
+free space the live blocks leave. It checks the summary against the printed
+blocks and each translation against its segment row. A case file can't hide a
+wrong translation, or a summary that disagrees with the printed blocks. It
+can't check everything. It can pass a split that the threshold forbids, and a
+block larger than the split rule gives. It checks which block the policy took
+only when a `dump` shows the free list before the `alloc`. Check your expected
+lines against the manual's rules by hand.
 
 `check.sh` runs the four invariant checks after the public cases. They cover
 byte-identical runs, arena stress, translation independence, and a full arena
