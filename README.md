@@ -176,5 +176,6 @@ translation against its segment row. A case file that agrees with a wrong
 program still fails.
 
 `check.sh` runs the four invariant checks after the public cases. They cover
-byte-identical runs, arena stress, translation independence, and arena reuse.
+byte-identical runs, arena stress, translation independence, and a full arena
+that releases to one free block.
 The checks are part of the same command, so no hidden suite exists.
