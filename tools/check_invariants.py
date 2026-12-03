@@ -14,7 +14,7 @@ case corpus holds small cases and a fixed set of them:
 2. A long stress trace keeps the arena tiled under every policy. The check
    replays the run from its own output with the published runner, so the
    corpus and the check agree about the contract.
-3. The translation lines depend on the segment table and nothing else. The
+3. The translation lines do not change with the policy. The
    same translation requests under three policies give the same five lines,
    including the two fault lines.
 4. Filling the arena with the smallest allocations and releasing them all
@@ -143,7 +143,7 @@ def check_stress_tilings(work, scratch):
 
 
 def check_translation_independent(work, scratch):
-    """The translation lines depend on the segment table and nothing else."""
+    """The translation lines do not change with the policy."""
     requests = ["translate code 0 read", "translate heap 2047 write",
                 "translate stack 0 write", "translate code 1024 read",
                 "translate code 12 write"]

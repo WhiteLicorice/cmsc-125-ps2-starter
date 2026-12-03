@@ -111,7 +111,8 @@ The Xcode command line tools carry the compiler and `make`.
 xcode-select --install
 ```
 
-Check the Python 3 version. macOS ships Python 3 with the command line tools.
+Check that `python3 --version` reports 3.9 or newer. macOS ships Python 3
+with the command line tools.
 
 ```bash
 python3 --version
@@ -155,6 +156,8 @@ make --version
 git --version
 python3 --version
 ```
+
+Each command prints a version number. Python must be 3.9 or newer.
 
 ## The Corpus
 
