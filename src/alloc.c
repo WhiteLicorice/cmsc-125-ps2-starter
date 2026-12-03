@@ -37,12 +37,12 @@ ps2_status ps2_alloc_allocate(ps2_run *run, const char *handle, long size,
 
     /* TODO: Best fit takes the smallest block that fits.
        A tie goes to the lower address.
-       cases/policy/best_fit.script
+       cases/policy/tie_lowest_best.script
        See "Best Fit" in the manual. */
 
     /* TODO: Next fit starts at the cursor.
        Wrap to the lowest address when that search fails.
-       cases/policy/next_fit.script
+       cases/policy/roving_next.script
        See "Next Fit" in the manual. */
 
     /* TODO: Refuse the request when no free block fits.
