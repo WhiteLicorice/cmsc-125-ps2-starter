@@ -51,13 +51,13 @@ ps2_status ps2_alloc_allocate(ps2_run *run, const char *handle, long size,
        See "When the Arena Runs Out" in the manual. */
 
     /* TODO: Split the chosen block when the remainder holds PS2_MIN_BLOCK bytes
-       or more. The macro holds 32 at release.
+       or more. The starter sets it to 32.
        Leave the remainder on the list as a new block.
        cases/arena/split_at_min.script
        See "Splitting" in the manual. */
 
     /* TODO: Hand the whole block over when the remainder is smaller than
-       PS2_MIN_BLOCK bytes, which is 32 at release.
+       PS2_MIN_BLOCK bytes. The starter sets it to 32.
        cases/arena/no_split_below_min.script
        See "Splitting" in the manual. */
 
