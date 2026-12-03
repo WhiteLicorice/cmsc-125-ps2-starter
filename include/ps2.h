@@ -19,7 +19,7 @@
 #include <stdint.h>
 
 /* ------------------------------------------------------------------ */
-/* The constants. Every one of these is stated in the manual.          */
+/* The constants. The manual states every limit that a script can reach. */
 /* ------------------------------------------------------------------ */
 
 /*

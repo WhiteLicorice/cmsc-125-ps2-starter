@@ -120,7 +120,7 @@ ps2_status ps2_script_load(const char *path, ps2_policy policy, ps2_script *out,
     /* TODO: Read a freeat address as a count of 0 or more.
        Write "ps2: script line N: address must be 0 or greater".
        cases/parse/freeat_address.script
-       See "Freeing by Address" in the manual. */
+       See "The Script File" in the manual. */
 
     /* TODO: Read a translate request.
        Refuse a name that is not a segment.

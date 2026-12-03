@@ -117,7 +117,7 @@ ps2_status ps2_alloc_release_at(ps2_run *run, long address,
        cases/own/foreign_pointer.script
        See "Freeing by Address" in the manual. */
 
-    /* TODO: Refuse an address whose block is already free.
+    /* TODO: Refuse an address that was handed out and whose block is already released.
        Write "ps2: freeat <address>: the block at <address> was already released".
        cases/own/double_free_by_address.script
        See "Freeing by Address" in the manual. */
