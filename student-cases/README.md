@@ -30,7 +30,7 @@ An `.expect` file holds one directive on a line.
 | `path <relative>` | pass this script path in place of the case file |
 | `argv <arguments>` | run this command line instead of the case's own |
 
-Name a boundary the published corpus misses. A handle name of exactly 15
+Test a boundary that the published corpus misses. A handle name of exactly 15
 characters is a good choice. So is a script line of exactly 511 bytes, or a base
 plus bound of exactly 1048576 bytes. The corpus tests each one only on the
 invalid side.

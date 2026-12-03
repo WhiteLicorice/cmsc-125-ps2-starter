@@ -317,8 +317,9 @@ def derive(lines, machine, policy, exit_code, problems):
     """Derives the run's numbers from its own output and checks them.
 
     Runs only when the program printed a report. Everything here follows from
-    the lines themselves plus the contract's arithmetic, so a case file that
-    agrees with a wrong run still fails.
+    the lines themselves plus the contract's arithmetic. A case file can't
+    hide a wrong total, split, or translation, because these numbers come
+    from the run itself.
     """
     arena = machine["arena"]
     live = {}
@@ -637,8 +638,8 @@ def run_case(script_path, repo_root):
     lines = [line for line in stdout.splitlines() if line.strip()]
     compare_output(lines, spec["stdout"], problems)
 
-    # The derivation runs on the run's own output, whatever the case says, so
-    # a case file and a wrong program cannot agree their way to a pass.
+    # The derivation runs on the run's own output, whatever the case says. A
+    # case file can't hide a wrong total, split, or translation this way.
     if any(ARENA_RE.match(line) or SUMMARY_RE.match(line) for line in lines):
         derive(lines, machine, policy, code, problems)
 

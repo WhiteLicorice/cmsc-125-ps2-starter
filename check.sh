@@ -3,8 +3,10 @@
 #
 # The script builds, then runs every case under the given folder. Each case
 # sets its own command line, its own expected exit code, and its own expected
-# output. The runner also derives the allocator's totals from the run itself,
-# so a case that agrees with a wrong expectation still fails.
+# output. The runner also derives the allocator's totals from the run itself.
+# A case file can't hide a wrong total, split, or translation, because the
+# runner derives them from the run. It checks which block the policy took only
+# when a `dump` shows the free list before that `alloc`.
 #
 #   ./check.sh                 run the published corpus in cases/
 #   ./check.sh student-cases   run the group's own cases in student-cases/

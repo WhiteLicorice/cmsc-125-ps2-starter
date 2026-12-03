@@ -175,8 +175,11 @@ numbers from its own output. It checks the alignment of each address and the
 size of each block against the split rule. It checks the tiling of the arena by
 the live blocks and the free list. It checks every dump against the free space
 the live blocks leave. It checks the summary against the tiling and every
-translation against its segment row. A case file that agrees with a wrong
-program still fails.
+translation against its segment row. A case file can't hide a wrong total,
+split, or translation, because the runner derives them from the run. It can't
+check everything. It checks which block the policy took only when a `dump`
+shows the free list before that `alloc`. Check your expected lines against the
+manual's rules by hand.
 
 `check.sh` runs the four invariant checks after the public cases. They cover
 byte-identical runs, arena stress, translation independence, and a full arena
